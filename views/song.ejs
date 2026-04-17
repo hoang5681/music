@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= song.title %> - Music Share</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="page-public">
+    <div class="ambient ambient-2"></div>
+    <main class="container reveal">
+      <section class="card pulse-glow">
+        <p class="badge">Trang nghe cá nhân</p>
+        <h1><%= song.title %></h1>
+        <p class="song-meta">Tên tệp: <%= song.originalName %></p>
+        <div class="song-card is-active" data-src="/stream/<%= song.id %>" data-title="<%= song.title %>" data-index="0">
+          <div class="song-actions mt-16">
+            <button class="play-btn" type="button" data-index="0">Phát bài này</button>
+          </div>
+        </div>
+        <div class="song-actions mt-16">
+          <a href="/">Về trang nghe nhạc</a>
+          <button class="copy-btn" type="button" data-link="/song/<%= song.id %>">Sao chép link bài này</button>
+        </div>
+        <p id="message"></p>
+      </section>
+    </main>
+    <section class="player-dock">
+      <div class="player-main">
+        <div>
+          <p class="player-label">Đang phát</p>
+          <strong id="playerTitle"><%= song.title %></strong>
+        </div>
+        <div class="player-controls">
+          <button id="btnPrev" type="button"><<</button>
+          <button id="btnPlayPause" type="button">Play</button>
+          <button id="btnStop" type="button">Stop</button>
+          <button id="btnNext" type="button">>></button>
+        </div>
+      </div>
+      <div class="player-timeline">
+        <span id="playerCurrent">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" />
+        <span id="playerDuration">00:00</span>
+      </div>
+      <audio id="playerAudio" autoplay src="/stream/<%= song.id %>"></audio>
+    </section>
+    <script src="/app.js?v=<%= assetVersion %>"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Share - Nghe nhạc trực tuyến</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="page-public">
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <main class="container reveal">
+      <section class="hero card pulse-glow">
+        <a class="panel-entry" href="<%= adminPath %>/login">Panel</a>
+        <p class="badge">Music Share</p>
+        <h1>Không gian nghe nhạc trực tuyến</h1>
+        <p class="sub">Nghe mọi bài nhạc được chia sẻ, chất lượng cao và truy cập ở mọi nơi.</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-value"><%= stats.totalSongs %></span>
+            <span class="stat-label">Bài nhạc</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value"><%= stats.totalSizeMb %> MB</span>
+            <span class="stat-label">Tổng dung lượng</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Danh sách bài nhạc</h2>
+        <% if (!songs.length) { %>
+        <p class="empty">Chưa có bài nhạc nào được tải lên.</p>
+        <% } %>
+
+        <ul class="song-list">
+          <% songs.forEach((song, idx) => { %>
+          <li class="song-card" data-src="/stream/<%= song.id %>" data-title="<%= song.title %>" data-index="<%= idx %>">
+            <div class="song-head">
+              <strong><%= song.title %></strong>
+              <div class="song-actions">
+                <button class="play-btn" type="button" data-index="<%= idx %>">Phát</button>
+                <a href="/song/<%= song.id %>" target="_blank" rel="noreferrer">Mở trang nghe</a>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-link="/song/<%= song.id %>"
+                >
+                  Sao chép link
+                </button>
+              </div>
+            </div>
+            <p class="song-meta"><%= song.originalName %></p>
+          </li>
+          <% }) %>
+        </ul>
+      </section>
+    </main>
+
+    <section class="player-dock">
+      <div class="player-main">
+        <div>
+          <p class="player-label">Đang phát</p>
+          <strong id="playerTitle">Chưa chọn bài nhạc</strong>
+        </div>
+        <div class="player-controls">
+          <button id="btnPrev" type="button"><<</button>
+          <button id="btnPlayPause" type="button">Play</button>
+          <button id="btnStop" type="button">Stop</button>
+          <button id="btnNext" type="button">>></button>
+        </div>
+      </div>
+      <div class="player-timeline">
+        <span id="playerCurrent">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" />
+        <span id="playerDuration">00:00</span>
+      </div>
+      <audio id="playerAudio"></audio>
+    </section>
+
+    <script src="/app.js?v=<%= assetVersion %>"></script>
+  </body>
+</html>
